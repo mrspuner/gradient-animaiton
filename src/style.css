@@ -1,0 +1,234 @@
+html,body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000;
+  color: #fff;
+}
+#gradient-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  --gradient-color-1: #090F1B; 
+  --gradient-color-2: #B45C49; 
+  --gradient-color-3: #A46BD6;  
+  --gradient-color-4: #5078FC;
+  z-index: 0;
+}
+
+.gradient-controls {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  width: 320px;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  background: #2C2C2C;
+  color: #E5E5E5;
+  padding: 16px;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+.gradient-controls h3 { 
+  margin: 0 0 12px 0; 
+  font-size: 11px; 
+  font-weight: 500;
+  position: sticky; 
+  top: 0; 
+  background: #2C2C2C; 
+  padding: 16px 0 8px;
+  color: #FFFFFF;
+}
+
+.gradient-controls h3:not(:first-of-type) {
+  margin-top: 24px;
+  border-top: 1px solid #3F3F3F;
+  padding-top: 24px;
+}
+
+.gradient-controls .ctrl { 
+  margin-bottom: 12px;
+}
+
+.gradient-controls label { 
+  display: block; 
+  margin-bottom: 6px; 
+  font-size: 11px;
+  color: #CCCCCC;
+}
+
+.gradient-controls input[type=range] { 
+  width: 100%;
+  height: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #393939;
+  border-radius: 6px;
+  outline: none;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.gradient-controls input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  border: none;
+  margin-top: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.gradient-controls input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.gradient-controls input[type=range]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.gradient-controls input[type=range]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.gradient-controls input[type=range]::-moz-range-thumb:hover {
+  transform: scale(1.1);
+}
+
+.gradient-controls input[type=range]::-moz-range-thumb:active {
+  transform: scale(0.95);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.gradient-controls input[type=range]::-moz-range-track {
+  background: #393939;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.gradient-controls .row { 
+  display: grid; 
+  grid-template-columns: minmax(0, 1fr) 54px; 
+  gap: 8px; 
+  align-items: center;
+}
+
+.gradient-controls .row label {
+  margin: 0;
+}
+
+.gradient-controls .row input[type=number] { 
+  width: 100%;
+  height: 24px;
+  background: #1E1E1E;
+  border: 1px solid #3F3F3F;
+  border-radius: 4px;
+  color: #E5E5E5;
+  font-size: 11px;
+  padding: 0 6px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.gradient-controls .row input[type=number]::-webkit-outer-spin-button,
+.gradient-controls .row input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.gradient-controls input[type=color] { 
+  width: 100%; 
+  height: 24px; 
+  padding: 0; 
+  border: 1px solid #3F3F3F;
+  border-radius: 4px;
+  background: #1E1E1E;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 64px;
+  box-sizing: border-box;
+}
+
+.hero-content {
+  max-width: 1272px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-title {
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 1.1;
+  margin: 0 0 32px;
+  color: #fff;
+}
+
+.hero-text {
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 48px;
+  max-width: 600px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.button-primary {
+  background: #4F6EF7;
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: #3D5CF5;
+}
+
+.button-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
